@@ -1,0 +1,29 @@
+/* styles.css - tema oscuro inspirado en la imagen */
+:root{
+  --bg:#000;
+  --panel:#111;
+  --btn-dark:#4b4b4b;
+  --btn-gray:#6b6b6b;
+  --btn-orange:#ff9500;
+  --text-light:#fff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Arial, Helvetica, sans-serif;background:var(--bg);color:var(--text-light)}
+.calculator{max-width:420px;margin:24px auto;padding:20px}
+.display{padding:16px 12px;background:transparent;text-align:right;min-height:140px;}
+.history{font-size:14px;opacity:.6;height:20px}
+.result{font-size:64px;line-height:1;margin-top:6px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px}
+.btn{height:72px;border-radius:50%;border:none;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px rgba(0,0,0,.4)}
+.btn:active{transform:translateY(2px);box-shadow:0 4px rgba(0,0,0,.4)}
+.btn-dark{background:var(--btn-dark);color:var(--text-light)}
+.btn-gray{background:var(--btn-gray);color:var(--text-light)}
+.btn-orange{background:var(--btn-orange);color:#fff}
+
+/* Hacer botones algo más pequeños en móviles */
+@media (max-width:420px){
+  .calculator{padding:12px}
+  .result{font-size:48px}
+  .btn{height:64px}
+}
