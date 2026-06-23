@@ -8,12 +8,21 @@
 </head>
 <body>
   <main class="calculator">
-    <header class="display">
-      <div class="history" id="history">&nbsp;</div>
-      <div class="result" id="result">0</div>
-    </header>
+    <!-- Pestañas: Calculadora / Tareas -->
+    <nav class="tabs" role="tablist" aria-label="Seleccionar sección">
+      <button class="tab tab-active" data-target="#panel-calculator" role="tab" aria-selected="true">🧮 Calculadora</button>
+      <button class="tab" data-target="#panel-tasks" role="tab" aria-selected="false">✅ Tareas</button>
+      <button class="tab" data-target="#panel-conversions" role="tab" aria-selected="false">🔁 Conversiones</button>
+    </nav>
 
-    <section class="keys">
+    <!-- Panel: Calculadora -->
+    <section id="panel-calculator" class="tabpanel" aria-hidden="false">
+      <header class="display">
+        <div class="history" id="history">&nbsp;</div>
+        <div class="result" id="result">0</div>
+      </header>
+
+      <section class="keys">
       <button class="btn btn-gray" data-action="delete">⌫</button>
       <button class="btn btn-gray" data-action="clear">AC</button>
       <button class="btn btn-gray" data-action="percent">%</button>
@@ -39,9 +48,63 @@
       <button class="btn btn-dark" data-action="decimal">.</button>
       <button class="btn btn-orange" data-action="equals">=</button>
     </section>
+    </section>
+
+    <!-- Panel: Tareas -->
+    <section id="panel-tasks" class="tabpanel" aria-hidden="true">
+      <div class="tasks-panel">
+        <div class="task-input-row">
+          <input id="task-input" type="text" placeholder="Nueva tarea..." aria-label="Nueva tarea">
+          <button id="add-task" class="btn btn-dark">➕</button>
+        </div>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <!-- Panel: Conversiones -->
+    <section id="panel-conversions" class="tabpanel" aria-hidden="true">
+      <div class="conversion-panel">
+        <h3>🌡️ Conversión de Temperatura</h3>
+        <div class="conversion-row">
+          <input id="temp-input" type="number" inputmode="decimal" placeholder="Valor" aria-label="Valor temperatura">
+          <select id="temp-from" aria-label="De">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+          <select id="temp-to" aria-label="A">
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+          <button id="convert-temp" class="btn btn-dark">🔁</button>
+        </div>
+        <div class="conversion-result" id="temp-result">&nbsp;</div>
+
+        <h3>📏 Conversión de Distancia</h3>
+        <div class="conversion-row">
+          <input id="dist-input" type="number" inputmode="decimal" placeholder="Valor" aria-label="Valor distancia">
+          <select id="dist-from" aria-label="De">
+            <option value="m">Metros (m)</option>
+            <option value="km">Kilómetros (km)</option>
+            <option value="mi">Millas (mi)</option>
+            <option value="ft">Pies (ft)</option>
+          </select>
+          <select id="dist-to" aria-label="A">
+            <option value="km">Kilómetros (km)</option>
+            <option value="m">Metros (m)</option>
+            <option value="mi">Millas (mi)</option>
+            <option value="ft">Pies (ft)</option>
+          </select>
+          <button id="convert-dist" class="btn btn-dark">🔁</button>
+        </div>
+        <div class="conversion-result" id="dist-result">&nbsp;</div>
+      </div>
+    </section>
   </main>
 
   <script src="calculadora.js"></script>
+  <script src="tasks.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

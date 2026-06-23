@@ -169,3 +169,30 @@ clearAll();
  - `calculadora(a,b,operacion)` espera números; convertimos `current` y `previous` con parseFloat.
  - La UI mantiene el estado como cadenas para facilitar la edición carácter a carácter.
 */
+
+// --- Lógica de pestañas simple ---
+const tabs = document.querySelectorAll('.tab');
+const tabpanels = document.querySelectorAll('.tabpanel');
+
+function switchTab(targetSelector) {
+  tabs.forEach(t => {
+    const active = t.dataset.target === targetSelector;
+    t.classList.toggle('tab-active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  tabpanels.forEach(p => {
+    const show = '#' + p.id === targetSelector;
+    p.setAttribute('aria-hidden', show ? 'false' : 'true');
+  });
+}
+
+tabs.forEach(t => {
+  t.addEventListener('click', () => switchTab(t.dataset.target));
+});
+
+// Asegurar que la pestaña activa por defecto está visible
+if (tabs.length) {
+  const active = document.querySelector('.tab-active');
+  const first = active || tabs[0];
+  switchTab(first.dataset.target);
+}
